@@ -1,0 +1,57 @@
+outcome,renewal_type,days_to_expiry,group_subscribers,active_subscribers,total_listen_hours,listen_hours_per_subscriber
+Churned,Auto-renew,-14,10865,2383,4977.74,0.4581
+Churned,Auto-renew,-13,10865,2360,4905.79,0.4515
+Churned,Auto-renew,-12,10865,2306,4751.03,0.4373
+Churned,Auto-renew,-11,10865,2238,4733.34,0.4357
+Churned,Auto-renew,-10,10865,2218,4582.6,0.4218
+Churned,Auto-renew,-9,10865,2216,4651.23,0.4281
+Churned,Auto-renew,-8,10865,2104,4456.33,0.4102
+Churned,Auto-renew,-7,10865,2100,4323.31,0.3979
+Churned,Auto-renew,-6,10865,1992,4056.69,0.3734
+Churned,Auto-renew,-5,10865,1951,4115.31,0.3788
+Churned,Auto-renew,-4,10865,1914,4054.09,0.3731
+Churned,Auto-renew,-3,10865,1828,3786.33,0.3485
+Churned,Auto-renew,-2,10865,1745,3612.65,0.3325
+Churned,Auto-renew,-1,10865,1649,3432.79,0.3159
+Churned,Manual renewal,-14,13075,6884,13201.91,1.0097
+Churned,Manual renewal,-13,13075,6874,13131.21,1.0043
+Churned,Manual renewal,-12,13075,6866,13029.35,0.9965
+Churned,Manual renewal,-11,13075,6844,13188.85,1.0087
+Churned,Manual renewal,-10,13075,6856,13013.29,0.9953
+Churned,Manual renewal,-9,13075,6922,13658.13,1.0446
+Churned,Manual renewal,-8,13075,6804,13226.83,1.0116
+Churned,Manual renewal,-7,13075,6820,12827.97,0.9811
+Churned,Manual renewal,-6,13075,6688,12669.61,0.969
+Churned,Manual renewal,-5,13075,6623,12709.29,0.972
+Churned,Manual renewal,-4,13075,6577,12710.42,0.9721
+Churned,Manual renewal,-3,13075,6549,12226.69,0.9351
+Churned,Manual renewal,-2,13075,6555,12350.83,0.9446
+Churned,Manual renewal,-1,13075,6287,11864.76,0.9074
+Renewed,Auto-renew,-14,432807,180965,384144.96,0.8876
+Renewed,Auto-renew,-13,432807,179933,381137.44,0.8806
+Renewed,Auto-renew,-12,432807,180622,379127.0,0.876
+Renewed,Auto-renew,-11,432807,180426,378840.59,0.8753
+Renewed,Auto-renew,-10,432807,181028,381917.17,0.8824
+Renewed,Auto-renew,-9,432807,181550,385483.6,0.8907
+Renewed,Auto-renew,-8,432807,182195,387549.18,0.8954
+Renewed,Auto-renew,-7,432807,183139,386572.64,0.8932
+Renewed,Auto-renew,-6,432807,182150,386994.38,0.8941
+Renewed,Auto-renew,-5,432807,181990,383270.75,0.8855
+Renewed,Auto-renew,-4,432807,182050,386072.7,0.892
+Renewed,Auto-renew,-3,432807,183150,385665.51,0.8911
+Renewed,Auto-renew,-2,432807,183299,386594.02,0.8932
+Renewed,Auto-renew,-1,432807,184038,386069.16,0.892
+Renewed,Manual renewal,-14,36134,26242,61560.99,1.7037
+Renewed,Manual renewal,-13,36134,26307,61454.13,1.7007
+Renewed,Manual renewal,-12,36134,26394,61796.87,1.7102
+Renewed,Manual renewal,-11,36134,26456,63122.38,1.7469
+Renewed,Manual renewal,-10,36134,26536,62430.56,1.7278
+Renewed,Manual renewal,-9,36134,26715,64099.31,1.7739
+Renewed,Manual renewal,-8,36134,26731,63042.57,1.7447
+Renewed,Manual renewal,-7,36134,26577,61870.09,1.7122
+Renewed,Manual renewal,-6,36134,26509,62792.14,1.7378
+Renewed,Manual renewal,-5,36134,26551,63164.99,1.7481
+Renewed,Manual renewal,-4,36134,26422,62752.41,1.7367
+Renewed,Manual renewal,-3,36134,26555,63268.43,1.7509
+Renewed,Manual renewal,-2,36134,26807,63842.73,1.7668
+Renewed,Manual renewal,-1,36134,26359,61593.68,1.7046

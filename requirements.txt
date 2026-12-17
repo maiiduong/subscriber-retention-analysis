@@ -1,0 +1,9 @@
+duckdb>=1.1
+pandas>=2.0
+numpy
+scipy
+statsmodels>=0.14
+scikit-learn
+matplotlib
+pyarrow
+jupyter

@@ -1,0 +1,9 @@
+renewal_type,engagement_quartile,engagement_label,subscribers,churners,churn_rate,avg_weekly_listen_hours,revenue_at_risk_ntd
+Auto-renew,1,Q1 (least engaged),121537,5762,0.0474,0.0,687778.0
+Auto-renew,2,Q2,113341,2741,0.0242,0.99,353844.0
+Auto-renew,3,Q3,106123,1319,0.0124,5.18,182705.0
+Auto-renew,4,Q4 (most engaged),102671,1043,0.0102,20.04,145153.0
+Manual renewal,1,Q1 (least engaged),1684,1343,0.7975,0.0,200592.0
+Manual renewal,2,Q2,9879,4117,0.4167,1.27,616715.0
+Manual renewal,3,Q3,17097,4264,0.2494,5.32,631769.0
+Manual renewal,4,Q4 (most engaged),20549,3351,0.1631,20.67,485153.0

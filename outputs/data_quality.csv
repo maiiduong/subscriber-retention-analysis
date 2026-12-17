@@ -1,0 +1,26 @@
+step,area,check_name,n,pct,note
+1,Cohort,Labeled subscribers (train_v2),970960,,Starting population
+2,Cohort,Paid for a plan before the snapshot date,968432,0.9973963912004614,Needs transactions.csv
+3,Cohort,...and that plan expires in the label month,869832,0.8958474087501029,Expiry from the snapshot date to the end of that month
+4,Cohort,...and the logs cover the whole engagement window,503981,0.5190543379747878,The window_days days before expiry must be inside the log dates
+5,Cohort,...and the label agrees with the transactions,492881,0.5076223531350416,Drops subscribers labeled churned who paid for a renewal on or after the snapshot and did not cancel it
+6,Cohort,Final analysis sample,492881,,One row per subscriber in the subscribers table
+7,Bias check,Churn rate of subscribers analyzed,492881,0.04857156189830811,Compare with the next row
+8,Bias check,Churn rate of subscribers excluded,446679,0.07161742548899769,Left out for coverage (label conflicts not counted); a large gap means the sample does not represent everyone labeled
+9,Labels,Subscribers with duplicate label rows,0,,Kept once
+10,Labels,Subscribers with conflicting labels,0,,Treated as churned
+11,Labels,"Labeled churned, but a paid renewal is on file and not cancelled",11100,0.3167808219178082,Share of labeled churners who otherwise qualify; left out because the label contradicts the transactions
+12,Labels,Renewed subscribers with a renewal on file,468941,0.9839489402718039,Should be high; needs transactions_v2.csv
+13,Labels,Churned subscribers with a renewal on file,23940,0.09289891395154554,Should be low; only free renewals or ones cancelled later remain
+14,Members,Duplicate member rows dropped,0,,Kept the earliest registration
+15,Members,Analyzed subscribers with no member profile,61991,0.1257727524493742,"Shown as ""No profile"" in segments"
+16,Members,Unusable age (bd outside 10-80),253841,0.5150147804439611,Placeholders such as 0 or 1000+; shown as Unknown
+17,Members,Gender missing,313387,0.6358269034513402,Gender is not used in the analysis
+18,Transactions,Exact duplicate rows dropped,3339,,transactions.csv and transactions_v2.csv can overlap
+19,Transactions,Unreadable transaction or expiry date,0,0.0,Ignored wherever a date is needed
+20,Transactions,Expiry date before transaction date,158503,0.006898808709274296,Kept; flagged for review
+21,Transactions,Paid more than list price,859683,0.03741751618338488,Kept; flagged for review
+22,Transactions,Transaction date range,22975416,,2015-01-01 to 2017-03-31
+23,User logs,Log date range (subscriber-days),18396362,,2017-03-01 to 2017-03-31
+24,User logs,Raw rows with negative listening time,0,0.0,Clipped to 0
+25,User logs,Raw rows with more than 24 hours of listening,4200,0.00022830600963386131,Clipped to 24 hours
