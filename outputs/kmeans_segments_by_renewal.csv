@@ -1,0 +1,11 @@
+segment,renewal_type,subscribers,churn_rate
+Fading,Auto-renew,64261,0.025987768631051494
+Fading,Manual renewal,7415,0.39002022926500335
+Picking up,Auto-renew,64680,0.01349721706864564
+Picking up,Manual renewal,6561,0.33866788599298886
+Silent,Auto-renew,134210,0.04739587214067506
+Silent,Manual renewal,1867,0.7970005356186395
+Skippers,Auto-renew,41733,0.015623127980255433
+Skippers,Manual renewal,6572,0.2615642118076689
+Steady,Auto-renew,138788,0.009431651151396374
+Steady,Manual renewal,26794,0.1774277823393297

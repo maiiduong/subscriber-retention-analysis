@@ -1,0 +1,4 @@
+model,holdout_auc,churners_in_riskiest_10pct
+Logistic regression,0.8724643351079868,0.6430220033851362
+Decision tree (depth 12),0.8725709966968622,0.6399446068625942
+Simple decision tree (depth 4),0.8502411934089971,0.6260963225111555

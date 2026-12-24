@@ -1,0 +1,15 @@
+rule,holdout_subscribers,churn_rate,churners,share_of_subscribers,share_of_churners
+"plan over 37 days, active up to 2 of 14 days",400,0.8775,351,0.003094370566347173,0.05400830897061086
+"plan up to 37 days, auto-renew, cancelled before, up to 8 min per listening day",477,0.7966457023060797,380,0.0036900369003690036,0.05847053392829666
+"plan over 37 days, active up to 7 of 14 days, active over 2 of 14 days, up to 50 min per listening day",224,0.7276785714285714,163,0.0017328475171544168,0.025080781658716727
+"plan over 37 days, active up to 7 of 14 days, active over 2 of 14 days, over 50 min per listening day",303,0.6897689768976898,209,0.0023439857040079837,0.032158793660563165
+"plan over 150 days, active over 7 of 14 days, active up to 12 of 14 days",501,0.6686626746506986,335,0.003875699134349834,0.05154639175257732
+"plan up to 37 days, manual renewal, active up to 5 of 14 days, up to 8 min per listening day",436,0.6422018348623854,280,0.0033728639173184185,0.04308355131558701
+"plan over 150 days, active over 12 of 14 days",401,0.6134663341645885,246,0.0031021064927630407,0.037851977227265736
+"plan over 37 days, active over 7 of 14 days, plan up to 150 days",408,0.4338235294117647,177,0.0031562579776741166,0.027234959224496078
+"plan up to 37 days, manual renewal, active up to 5 of 14 days, over 8 min per listening day",1953,0.3374295954941116,659,0.015108264290190071,0.10140021541775658
+"plan up to 37 days, manual renewal, active over 5 of 14 days, active up to 11 of 14 days",4529,0.19827776551115037,898,0.035036010737465866,0.13817510386213264
+"plan up to 37 days, auto-renew, cancelled before, over 8 min per listening day",1060,0.12735849056603774,135,0.008200082000820008,0.020772426527158026
+"plan up to 37 days, manual renewal, active over 11 of 14 days",5703,0.10380501490443626,592,0.04411798834969482,0.09109093706724111
+"plan up to 37 days, auto-renew, not cancelled before, active up to 1 of 14 days",27996,0.03875553650521503,1085,0.21657499593863863,0.16694876134789968
+"plan up to 37 days, auto-renew, not cancelled before, active over 1 of 14 days",84876,0.011652292756491824,989,0.6565944904732066,0.15217725803969842
