@@ -31,12 +31,20 @@ Which subscribers cancel, what warns us first, and what churn costs. This is an 
 - **Auto-renew hides disengagement.** 134,210 auto-renew subscribers did not listen at all in the two weeks before renewal, and 95% of them renewed anyway.
 - **Hypotheses:** H1, H2, H3 and H5 held. H4 held only in part: engagement cut churn by far more points for manual renewers, but on the odds scale the interaction was not significant (odds ratio 0.97, p = 0.15).
 
+**Segments and risk rules** ([`notebooks/segments_and_tree.ipynb`](notebooks/segments_and_tree.ipynb))
+
+- **K-means finds four kinds of listeners.** Built on behavior only, never on churn: steady, picking up, skippers and fading, plus subscribers who did not listen at all. Fading listeners churned at 6.4%, against 3.7% for steady ones. Among manual renewers the gap is 39% against 18%.
+- **A decision tree puts the risk into rules.** Its high-risk groups hold 2.1% of held-out subscribers but 30% of churners, with a 72% churn rate.
+- **The tree is easier to read, not more accurate.** Tuned, it ties the logistic regression on held-out subscribers (AUC 0.873 vs 0.872). The one-page version scores 0.850.
+
+![Decision tree risk groups by churn rate on held-out subscribers](outputs/figures/decision_tree_rules.png)
 **Recommendations:** A/B test an auto-renew offer and a pre-expiry re-engagement message on the low-engagement manual renewers. With 1,551 subscribers per group, the test can detect a 5-point drop in churn, and it fits in one half-month cohort. Also send a weekly churn-risk list from the model to the retention team. Details are in [`docs/memo.md`](docs/memo.md).
 ## Approach
 
 - **SQL (DuckDB):** cleans and joins the four source files into one row per subscriber, then builds the segment KPIs. It uses CTEs, window functions (`ROW_NUMBER`, `NTILE`, `RANK`) and `GROUPING SETS`. See [`sql/`](sql/).
 - **No leakage:** plan features use only payments made before the snapshot date, and engagement uses only the 14 days before each subscriber's renewal date. Churned subscribers lose access at expiry, so a log from after that date would give the answer away.
 - **Python:** correlation analysis (point-biserial and Spearman), chi-square tests with Cramér's V, and logistic regression with odds ratios. It compares holdout AUC with and without engagement and sizes a retention A/B test. See [`notebooks/analysis.ipynb`](notebooks/analysis.ipynb).
+- **Machine learning (scikit-learn):** k-means clustering on standardized behavior, with k chosen by inertia, silhouette and stability; a decision tree tuned by 5-fold cross-validation and tested on the same held-out 30% as the logistic regression. See [`notebooks/segments_and_tree.ipynb`](notebooks/segments_and_tree.ipynb).
 - **Data quality:** every row dropped or cleaned is counted in `outputs/data_quality.csv`. That includes placeholder ages, impossible listening times and duplicate rows. A bias check compares the churn rate of subscribers analyzed with those excluded.
 - **Label check:** 11,100 subscribers labeled churned had paid for a renewal in March and never cancelled it. That is 32% of the labeled churners who otherwise qualified. Their label contradicts the payment records, so they are left out. Keeping them would raise the churn rate from 4.9% to 7.0% and blur the difference between churners and renewers.
 - **Tableau (in progress):** the aggregated tables in `outputs/tableau/` feed a KPI dashboard of churn, engagement and revenue at risk, filterable by segment.
@@ -60,7 +68,7 @@ pip install -r requirements.txt
 python src/run_pipeline.py        # finds the CSVs in the folder that holds the project
 ```
 
-Then open `notebooks/analysis.ipynb` and run all cells. To test the code without the real data, run `python src/make_fake_sample.py` and then `python src/run_pipeline.py --sample`. The sample is made up and its numbers mean nothing.
+Then open `notebooks/analysis.ipynb` and run all cells, then `notebooks/segments_and_tree.ipynb` (about 2 minutes). To test the code without the real data, run `python src/make_fake_sample.py` and then `python src/run_pipeline.py --sample`. The sample is made up and its numbers mean nothing.
 
 The pipeline also finds CSVs inside subfolders, such as the ones Windows creates when it extracts an archive. To read them from somewhere else, set `KKBOX_RAW_DIR`. The working database goes to `<home>/kkbox-data`; set `KKBOX_DATA_DIR` to change that.
 
@@ -72,12 +80,14 @@ The pipeline also finds CSVs inside subfolders, such as the ones Windows creates
 | `src/run_pipeline.py` | Loads the CSVs, runs the SQL, exports the outputs |
 | `src/make_fake_sample.py` | Writes a small fake dataset for testing the code |
 | `notebooks/analysis.ipynb` | Statistics, charts and the key numbers |
+| `notebooks/segments_and_tree.ipynb` | K-means segments, decision tree and model comparison |
 | `outputs/` | Data-quality table, model results and figures |
 | `outputs/tableau/` | Aggregated tables for the Tableau dashboard |
 | `docs/` | Memo with findings and recommendations, analysis plan, dashboard spec |
 
 ## Caveats
 
+- The k-means segments overlap at the edges (silhouette 0.30). They are useful for targeting, but they are not sharply separate groups.
 - This data is observational: it shows which behaviors go with churn, not what causes it. Only a controlled test can show that an intervention reduces churn.
 - KKBox is a music service in Taiwan, and its data is from 2017. The method carries over to other subscription products, but the specific rates do not.
 - City and registration channel are anonymized codes, so segments can be compared but not named.
